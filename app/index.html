@@ -814,7 +814,7 @@ var WORDBANK=[
 var KEY='fransawy_pwa_v1', KEY_BAK='fransawy_pwa_v1_backup';
 var S={name:'Mohamed',xp:0,streak:0,lastDay:'',lessons:{},calls:{},installHidden:false,guest:false,_ts:0};
 function loadLS(key){try{var raw=localStorage.getItem(key); if(!raw)return null; var p=JSON.parse(raw); return (p&&typeof p==='object')?p:null;}catch(e){return null;}}
-(function(){var p=loadLS(KEY)||loadLS(KEY_BAK); if(p){for(var k in p) S[k]=p[k];} if(!S.name) S.name='Mohamed';})();
+(function(){var p=loadLS(KEY)||loadLS(KEY_BAK); if(p){for(var k in p) S[k]=p[k];} if(!S.name) S.name='Mohamed';})(); var bootPersistedTs=S._ts||0;
 var idb=null;
 function idbOpen(cb){
   if(!('indexedDB' in window)){cb(null);return;}
@@ -1203,7 +1203,7 @@ function pullCloud(user){
   fbDb.collection('users').doc(user.uid).get().then(function(doc){
     if(doc.exists){
       var p=doc.data();
-      if(p && (p._ts||0)>(S._ts||0)){
+      if(p && (p._ts||0)>bootPersistedTs){
         fbApplyingCloud=true;
         ['name','xp','streak','lastDay','lessons','calls'].forEach(function(k){ if(p[k]!=null) S[k]=p[k]; });
         S._ts=p._ts||S._ts; if(!S.name) S.name='Mohamed';
